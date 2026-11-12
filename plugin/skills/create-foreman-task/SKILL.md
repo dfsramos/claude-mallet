@@ -1,6 +1,6 @@
 ---
 name: create-foreman-task
-description: Invoke when the user asks to create, queue, add or hand off a task for foreman, or to write a task into a foreman project's task branch.
+description: Invoke when the user asks to create, queue, add or hand off a task for foreman, or to write a task into a foreman project's task branch. A whole feature plan goes to /mallet:handover-plan instead.
 allowed-tools: Bash(git rev-parse *) Bash(git worktree list *) Bash(foreman status) Bash(curl -s -m 10 http://127.0.0.1:*) mcp__foreman__list_projects
 ---
 # Create Foreman Task
@@ -24,6 +24,8 @@ Take the **title** from write-task. It must be one line and at most 200 characte
 
 **Priority** is a whole number from 0 to 4: 0 is none, 1 urgent and 4 low. Use 0 unless the user stated an urgency. Foreman takes todo tasks by priority, with none last.
 
+**Waiting for other tasks.** When the user wants the task to start only after existing tasks are done, take their numbers (`12` for `FM-12`) as `depends_on`. Foreman holds the task back until each of them is done, and refuses a number that is not a task. A whole feature plan is not handed over task by task here: that is `/mallet:handover-plan`.
+
 ---
 
 ## 2. Find foreman and the project
@@ -39,7 +41,7 @@ Take the **title** from write-task. It must be one line and at most 200 characte
 
 The project id is the `id` from the listing.
 
-**With foreman's MCP tools.** When this session has foreman's `create_task` tool, use it rather than `curl`. Pass `project` (the id), `title`, `description` (the body) and `priority`. The tool takes the body as it is, so nothing needs escaping.
+**With foreman's MCP tools.** When this session has foreman's `create_task` tool, use it rather than `curl`. Pass `project` (the id), `title`, `description` (the body) and `priority`, and `depends_on` (an array of task numbers) when the task waits for others. The tool takes the body as it is, so nothing needs escaping.
 
 | Result | Meaning | Do |
 |---|---|---|
@@ -56,6 +58,8 @@ jq -n --arg title "$TITLE" --arg description "$BODY" --argjson priority 0 \
   | curl -s -m 60 -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d @- \
     http://127.0.0.1:4310/api/projects/<id>/tasks
 ```
+
+For a task that waits for others, add `--argjson depends_on '[12, 14]'` and `depends_on: $depends_on` to the object.
 
 | Response | Meaning | Do |
 |---|---|---|

@@ -41,7 +41,7 @@ Call `list_attention`, with `project` when the user named one (`list_projects` g
 
 When `items` is empty, say nothing waits on the user and stop.
 
-Ask which item to start with through the question dialog, recommending `blocked` and `failed` items before `aborted`, `unclaimed`, `handed_over` and `awaiting_approval`, and older runs first.
+Ask which item to start with through the question dialog, recommending `blocked` and `failed` items before `aborted`, `unclaimed`, `closed`, `handed_over` and `awaiting_approval`, items that other tasks wait on (`waiting` above 0) first within each kind, and older runs first.
 
 ---
 
@@ -49,7 +49,7 @@ Ask which item to start with through the question dialog, recommending `blocked`
 
 Present the item so it can be decided without opening anything else:
 
-- the task: identifier, title, state, and its link;
+- the task: identifier, title, state, and its link; for a plan task, its plan, phase and kind, and how many tasks wait on it (`waiting`);
 - the `reason`, and the agent's last message summarised in a few lines; for a `blocked` item, the agent's question with its context and options in full, since the user answers it;
 - the kept worktree: whether it exists and how many uncommitted files and unpushed commits it has. When it has unpushed commits, list them with `git -C <path> log --oneline @{u}..` or, without an upstream, `git -C <path> log --oneline --not --remotes`;
 - for a pull request, its state from `gh pr view <url> --json state,reviewDecision,mergeable,statusCheckRollup`.
@@ -63,7 +63,15 @@ Then offer two to four options through the question dialog, the recommended one 
 | `unclaimed` | **Retry**: `move_task` to `todo`. **Move it elsewhere**: `move_task` to the state the user names. **Leave it**. |
 | `handed_over`, `awaiting_approval` | **Another round**: `comment_task` with what the agent should change; foreman hands it to an agent on its next review check. **Review it now**: summarise the pull request's diff (`gh pr diff <url>`) and its open review comments. **Leave it for the user to merge**. |
 
-For a Linear or Kaneo item (`task.state` is null), foreman's task tools do not apply: name what to change in that tracker and let the user do it there.
+**Plan tasks.** A task with a `plan` (from `get_task`) is one step of a plan foreman runs on the branch `plan/<plan>`, or `plan/<plan>-phase-<phase>` for a task in a phase; that branch is its *target*.
+
+- **Plan work task:** its agent pushes to the target and opens no pull request. So **Use the work** and **Fix and open the pull request** become one option: push the kept worktree's commits with `git -C <path> push origin HEAD:<target>`, then `move_task` to `done`.
+- **Plan review task** (`kind: review`): its pull request comes from the target, so the options above apply to that pull request.
+- **Waiting tasks:** say how many tasks wait on the item (`waiting`), since the plan goes no further until it is dealt with.
+
+| Kind | Options |
+|---|---|
+| `closed` | **Reopen**: `gh pr reopen <url>`, and the review loop picks it up again. **Retry**: `move_task` to `todo`; a review task then opens a new pull request, a work task runs again. **Leave it**, or `move_task` to `done` when the work is no longer needed. |
 
 ---
 

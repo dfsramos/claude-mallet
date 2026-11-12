@@ -23,6 +23,7 @@ Environment dependent, use whichever exist:
 - An issue tracker exposed as an MCP server. Read the available tool list to find out which, rather than guessing — it may be Jira, Linear, Notion, or nothing.
 - `gh` for GitHub issues and open pull requests, if the repo has a remote.
 - Whatever the project names as its source of work in `CLAUDE.md`, `.claude/rules/`, or auto memory — a Miro board, a spreadsheet, a shared document.
+- A feature plan under `.mallet/features/*/plan.md` marked `Status: handed to foreman`: its tasks live in foreman. Read their states with foreman's `list_tasks` filtered by the plan's slug, rather than from the plan's checkboxes.
 
 If nothing exists beyond memory and the session, say so and carry on. A personal project with no tracker is a normal case, not a gap to apologise for.
 
