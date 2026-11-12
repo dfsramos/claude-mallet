@@ -24,11 +24,11 @@ Intake-to-execution pipeline. Supports resumption across sessions. All planning 
 
 1. **Pre-check** — reads existing plans from the default branch; surfaces overlaps before creating anything new
 2. **Intake** — broad questions (problem, users, success criteria, constraints, remote system involvement)
-3. **Design approval gate** — a one-paragraph design summary must be explicitly approved before decomposition begins; when the design commits to something expensive to reverse, offers to test it with `/mallet:council` first; once approved, a design with a significant architectural choice (database, framework, communication pattern, key library) gets an offer to record it with `/mallet:adr`
+3. **Design approval gate** — a one-paragraph design summary must be explicitly approved before decomposition begins, including whether the plan is reviewed once at the end or in phases; when the design commits to something expensive to reverse, offers to test it with `/mallet:council` first; once approved, a design with a significant architectural choice (database, framework, communication pattern, key library) gets an offer to record it with `/mallet:adr`
 4. **Knowledge skill assessment** — if the feature touches a domain with strong conventions (API design, auth, data modelling, security, accessibility, performance, domain rules), offers to scaffold a knowledge skill by copying `${CLAUDE_SKILL_DIR}/knowledge-skill-template.md` to `.claude/skills/<domain>-knowledge/SKILL.md`, where Claude Code loads it itself
-5. **Decompose** — confirms a slug; writes `plan.md`, `state.md`, and per-task stubs, each with a task-content discipline check (no TBD, every step names a concrete file or command)
-6. **Execute (wave model)** — identifies tasks whose dependencies are satisfied (a wave); when parallel, dispatches each task to its own subagent so only results surface to the main context
-7. **Resume** — loads `plan.md` and `state.md` from master, reading `state.md` first for prior decisions and blockers
+5. **Decompose** — confirms a slug; writes `plan.md`, `state.md`, and per-task stubs, each with a task-content discipline check (no TBD, every step names a concrete file or command). Every plan ends with a review task (`[review]`, a Review focus instead of steps); a plan split into phases (`## Phases`, `[phase: n]`) ends each phase with a review task, which the next phase's tasks depend on
+6. **Execute (wave model)** — first, when foreman has a git-source project for the repository, asks whether to run the plan in the session or hand it to foreman with `/mallet:handover-plan`; otherwise identifies tasks whose dependencies are satisfied (a wave); when parallel, dispatches each task to its own subagent so only results surface to the main context. A review task runs `mallet:code-reviewer` on the change since the default branch or the previous phase's review and applies its blocking findings
+7. **Resume** — loads `plan.md` and `state.md` from master, reading `state.md` first for prior decisions and blockers. A plan marked `Status: handed to foreman` is reported from foreman's `list_tasks`, not executed
 
 ## Architecture Decision Records
 

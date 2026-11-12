@@ -51,6 +51,8 @@ Before decomposing into tasks, present a one-paragraph design summary to the use
 >
 > Does this match your intent, or should we adjust before I break it into tasks?
 
+The summary also says how the work will be reviewed: once at the end, or in phases with a review after each (see **Reviews and phases** in step 3) and where those reviews fall, so the user approves that too.
+
 When the design commits to something expensive to reverse — a data model, a framework or vendor, a public API, removing a capability — also offer to test it with `/mallet:council` before approval, and run it once the user agrees.
 
 Once the user approves a design that makes a significant architectural choice — a database, framework, communication pattern, or key library — offer to record it with `/mallet:adr` before decomposing, so the rationale outlives the plan.
@@ -97,6 +99,36 @@ Branch: —
 ## Tasks
 - [ ] 01-<name> — <description> [deps: —] [parallel: yes/no]
 - [ ] 02-<name> — <description> [deps: 01] [parallel: yes/no]
+- [ ] 03-review-<name> — <what the change as a whole delivers> [deps: 01, 02] [parallel: no] [review]
+```
+
+A plan in phases adds a `## Phases` section before `## Tasks`, one line per phase (`1. <what the phase delivers>`), and tags each task with its phase:
+
+```markdown
+- [ ] 01-<name> — <description> [deps: —] [parallel: no] [phase: 1]
+- [ ] 02-review-<name> — <what phase 1 delivers> [deps: 01] [parallel: no] [phase: 1] [review]
+- [ ] 03-<name> — <description> [deps: 02] [parallel: no] [phase: 2]
+- [ ] 04-review-<name> — <what the change as a whole delivers> [deps: 01–03] [parallel: no] [review]
+```
+
+### Reviews and phases
+
+- Every plan ends with exactly one review task without a phase. It depends on every other task, and its title and description become the plan's pull request.
+- Split a plan into phases only when a review midway is worth it: each phase leaves the code working and reviewable on its own, and later phases build on it. A plan without phases has no `[phase]` tags.
+- Each phase ends with a review task in that phase, which depends on the phase's other tasks. Every task of the next phase depends on that review task.
+- A review task's file uses this stub instead of Steps and a TDD Checklist:
+
+```markdown
+# Task: Review <what is reviewed>
+Status: pending
+Deps: <list>
+Review: final | phase <n>
+
+## Goal
+<one sentence: what the reviewed change delivers>
+
+## Review focus
+- <what the reviewer should check: a risk, an invariant, a part that is easy to get wrong>
 ```
 
 Create `<plans>/.mallet/features/<slug>/state.md`:
@@ -138,6 +170,7 @@ _(Omit if the task has no testable behaviour.)_
 - Every step names a specific file path or command — no "update the relevant file"
 - No step contains TBD, TODO, or "as appropriate"
 - The TDD checklist is present for any task with testable behaviour
+- A review task has a Review focus instead of Steps, and the plan ends with exactly one review task without a phase
 - The goal is one sentence that could be copy-pasted into a commit message
 
 Commit to the default branch (skip when `COMMIT=no`):
@@ -151,6 +184,8 @@ git -C <plans> commit -m "Add feature plan: <slug>." -- .mallet/features/<slug>/
 
 ## 4. Execute
 
+**Here or in foreman.** First find out whether foreman can take the plan: foreman answers, and it has a git-source project for this repository, found as in `/mallet:create-foreman-task` step 2. When it can, ask through the question dialog whether to run the plan in this session or hand it to foreman. On a handover, run `/mallet:handover-plan` and stop here: foreman runs the tasks on its own plan branch, so no feature branch is created. When foreman is not running or has no project for this repository, run the plan here without asking.
+
 Create the feature branch from the default branch, following the project's Git conventions (Mallet's default rule file names branches `f/<slug>`, or `b/<slug>` for a bug fix): `git checkout -b f/<slug> <DEFAULT>`. Update the Branch field in `plan.md` and commit it in `<plans>`.
 
 For each wave:
@@ -161,6 +196,7 @@ For each wave:
    - *Sequential:* for each task, read its task file, ask any remaining narrow questions, then execute.
    - *Parallel:* dispatch each task to its own subagent (one tool call per task, all in a single message). Each subagent reads its task file and executes autonomously; only results surface to the main context.
    - Parallel only when tasks are genuinely independent — no shared files, no sequential dependencies, no mid-task interactive decisions. Otherwise run sequentially.
+   - *Review task:* dispatch the `mallet:code-reviewer` agent on the diff since the default branch, or since the previous phase's review for a phase review, with the task's Review focus. Apply its blocking findings, then mark the task done. In this session a phase is a stretch of the same feature branch; no extra branches are made.
 4. **Autonomy:** follow base `CLAUDE.md` — Destructive Operations and Production Awareness apply.
 5. **After each task completes:** mark `done` in the task file and in `plan.md`, commit both in `<plans>`; log any decisions made or blockers encountered to `state.md`
 6. **After the wave completes:** reassess — identify the next wave and repeat
@@ -172,3 +208,5 @@ When all tasks are done: set feature `Status: done` and commit in `<plans>`. The
 ## Resume
 
 If the user references an existing feature, run the Setup script, then load its `plan.md` and `state.md` from `<plans>`. Read `state.md` first — it captures decisions made and open blockers from prior sessions. Identify incomplete tasks and proceed from step 4 — skip intake and decomposition.
+
+A plan with `Status: handed to foreman` is not executed here: foreman runs it. Report each task's foreman identifier from `plan.md` and its state from foreman's `list_tasks` filtered by the plan's slug, and offer `/mallet:foreman-attention` for anything that waits on the user.

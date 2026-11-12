@@ -2,6 +2,10 @@
 
 What changed for people using the `mallet` plugin: behaviour, cost, defaults, and anything to do after updating. Newest first. The plugin has no version field, so entries are dated; update with `/plugin marketplace update claude-mallet`. Changes before 2026-10-07 are in the git history.
 
+## 2026-11-16
+
+**Changed**
+- `/mallet:plan-feature` ends every plan with a review task, and can split a large plan into phases, each closed by its own review. The design summary says which, for you to approve. Run in the session, a review task runs the `mallet:code-reviewer` agent on the change so far and applies its blocking findings, which costs one reviewer run per review task. At the execute step, when foreman runs a project for the repository, it asks whether to run the plan in the session or hand it to foreman, and resuming a plan handed to foreman reports its tasks from foreman instead of running them. Nothing to do after updating.
 ## 2026-11-13
 
 **Changed**
