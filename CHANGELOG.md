@@ -4,6 +4,9 @@ What changed for people using the `mallet` plugin: behaviour, cost, defaults, an
 
 ## 2026-11-16
 
+**Added**
+- `/mallet:handover-plan` hands a `/mallet:plan-feature` plan to foreman, as one foreman task per plan task. Foreman runs them one at a time, in dependency order, on a branch of the plan's own: it merges each phase into that branch after the project's review, and opens one pull request into your default branch for you to merge at the end. It shows the tasks and asks once before creating them; each task is one commit on the project's task branch. A handover that stopped partway resumes when you run it again. It needs a foreman version with plans, and foreman running. Nothing to do after updating.
+
 **Changed**
 - `/mallet:plan-feature` ends every plan with a review task, and can split a large plan into phases, each closed by its own review. The design summary says which, for you to approve. Run in the session, a review task runs the `mallet:code-reviewer` agent on the change so far and applies its blocking findings, which costs one reviewer run per review task. At the execute step, when foreman runs a project for the repository, it asks whether to run the plan in the session or hand it to foreman, and resuming a plan handed to foreman reports its tasks from foreman instead of running them. Nothing to do after updating.
 ## 2026-11-13

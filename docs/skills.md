@@ -163,6 +163,22 @@ Saves a task to a [foreman](https://github.com/dfsramos/foreman) project that ke
 3. **Create** — foreman's MCP `create_task` when the session has it; otherwise `POST /api/projects/<id>/tasks` with the request built by `jq` so the body is escaped correctly. Foreman picks the next free number, commits and pushes one file in the task directory, and retries a push another machine beat. A rejected field is fixed field by field; a failed read or push is shown and not retried, since a retry may add a second task
 4. **Report** — the identifier (for example `FM-13`), the file name and the project, and whether the project is polling: a stopped project does not take the task until it is started
 
+## Handover Plan
+
+**Directory:** `plugin/skills/handover-plan/`
+**Triggered by:** handing a feature plan to foreman, running a plan in foreman, or accepting the handover offer in `plan-feature`'s execute step
+**Tools:** `allowed-tools` grants `git rev-parse`, `git worktree list`, `foreman status`, the read-only `curl` to the console's address, and foreman's read-only MCP `list_projects` and `list_tasks`; the plan-feature Setup script and the `create_task` calls are made as ordinary calls, the latter after the confirmation in step 4
+
+Turns a `plan-feature` plan into [foreman](https://github.com/dfsramos/foreman) tasks of one plan. Foreman runs them one at a time, in dependency order, on the branch `plan/<slug>` (a phase on `plan/<slug>-phase-<n>`). Work tasks push to that branch; a phase's review task opens a pull request into the plan branch, which foreman merges once the project's review passes; the final review task opens the plan's pull request into the default branch, which a person merges. Needs a foreman version with plans.
+
+1. **Load** — runs plan-feature's Setup script and reads the plan; refuses a plan without exactly one final review task, a phase without a review task, a dependency cycle, or a plan already handed over or done, saying what to change. Asks before handing over a plan with tasks already done in the session
+2. **Find** — foreman and the project, by reference to `create-foreman-task` step 2
+3. **Build** — each task's title, a description made of the plan's Goal, Context and Design plus the task file (the Review focus for a review task), with a note that line numbers are hints; `plan`, `phase`, `kind` and `depends_on` from the plan's tags and deps
+4. **Confirm** — one table and one confirmation for the whole plan
+5. **Create** — `list_tasks` by plan first, so a handover that stopped partway resumes by title; then `create_task` in dependency order, mapping each plan task to its foreman number. Stops at the first error and reports what was created; an unknown `plan` field means foreman needs updating
+6. **Record** — `plan.md` gets `Status: handed to foreman`, the plan branch and each task's identifier; `state.md` gets a dated decision; both committed in the plans checkout unless `.mallet/` is ignored
+7. **Report** — the identifiers, whether the project is polling, and where the plan's pull request will come from
+
 ## Foreman Attention
 
 **Directory:** `plugin/skills/foreman-attention/`
