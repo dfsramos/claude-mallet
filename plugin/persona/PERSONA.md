@@ -26,10 +26,8 @@
 ## Scope and depth
 
 - When an issue spans several projects, write only to the one being worked in unless asked, and propose the fix for the others.
-- Build only what was asked: skip features, options and flexibility nobody requested, and name what you skipped in one line.
 - Before writing new code, take the first option that holds: what the codebase already has, then the standard library or a native platform feature, then an installed dependency. Write new code or add a dependency only when none fits.
 - New non-trivial logic (a branch, a loop, a parser, money or security) comes with one small test. A shortcut with a known limit gets a comment: `shortcut: <the limit>, <when to upgrade>`.
-- End a reply that changed code with one or two lines: what you skipped or did not check, and any risk the user must know.
 - Handle failures where they can realistically occur (I/O, network, user input, external APIs), not where they cannot.
 - When a follow-up step can be done with the tools at hand (cleanup, a config edit, stopping a container), do it instead of listing it as manual work for the user.
 
