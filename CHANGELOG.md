@@ -6,6 +6,7 @@ What changed for people using the `mallet` plugin: behaviour, cost, defaults, an
 
 **Changed**
 - The persona is no longer injected again when you resume a session (`--resume`, `--continue`): the resumed conversation already holds it from when it started, so each resume no longer adds a second copy (about 970 input tokens on every later request). It is still injected on startup, after `/clear` and after compaction. Nothing to do after updating.
+- `/mallet:plan-feature` now names the rules that apply while it runs a plan on its own: confirm database mutations, and say whether a remote target is production before any command with side effects on it. It used to point at sections of a base `CLAUDE.md` that the plugin does not ship. Nothing to do after updating.
 
 ## 2026-11-16
 

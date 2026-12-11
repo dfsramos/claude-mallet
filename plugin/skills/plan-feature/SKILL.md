@@ -197,7 +197,7 @@ For each wave:
    - *Parallel:* dispatch each task to its own subagent (one tool call per task, all in a single message). Each subagent reads its task file and executes autonomously; only results surface to the main context.
    - Parallel only when tasks are genuinely independent — no shared files, no sequential dependencies, no mid-task interactive decisions. Otherwise run sequentially.
    - *Review task:* dispatch the `mallet:code-reviewer` agent on the diff since the default branch, or since the previous phase's review for a phase review, with the task's Review focus. Apply its blocking findings, then mark the task done. In this session a phase is a stretch of the same feature branch; no extra branches are made.
-4. **Autonomy:** follow base `CLAUDE.md` — Destructive Operations and Production Awareness apply.
+4. **Autonomy:** the persona's Irreversible actions rules apply: confirm database mutations, and say whether a remote target is production before any command with side effects on it.
 5. **After each task completes:** mark `done` in the task file and in `plan.md`, commit both in `<plans>`; log any decisions made or blockers encountered to `state.md`
 6. **After the wave completes:** reassess — identify the next wave and repeat
 
