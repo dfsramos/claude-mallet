@@ -85,7 +85,7 @@ Every agent is restricted to `disallowedTools: Edit, Write, NotebookEdit`.
 
 | Hook | Event | What it does |
 |---|---|---|
-| `persona.sh` | SessionStart (`startup\|resume\|clear\|compact`) | Injects `PERSONA.md` — the only way a plugin can deliver directives |
+| `persona.sh` | SessionStart (`startup\|clear\|compact`) | Injects `PERSONA.md` — the only way a plugin can deliver directives |
 | `session-start.sh` | SessionStart (`startup\|resume\|clear\|compact`) | On startup and resume, refreshes the statusline copy in `${CLAUDE_PLUGIN_DATA}` and names leftover `.mallet/` files that nothing reads since 2026-10-20, with where their content belongs now; in a git repository with no Git conventions of its own, prints Mallet's defaults and has Claude offer them as `.claude/rules/git.md` |
 | `post-compact.sh` | SessionStart (`compact`) | Prints branch, uncommitted changes, and recent commits right after compaction |
 

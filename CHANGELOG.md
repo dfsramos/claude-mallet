@@ -2,6 +2,11 @@
 
 What changed for people using the `mallet` plugin: behaviour, cost, defaults, and anything to do after updating. Newest first. The plugin has no version field, so entries are dated; update with `/plugin marketplace update claude-mallet`. Changes before 2026-10-07 are in the git history.
 
+## 2026-12-11
+
+**Changed**
+- The persona is no longer injected again when you resume a session (`--resume`, `--continue`): the resumed conversation already holds it from when it started, so each resume no longer adds a second copy (about 970 input tokens on every later request). It is still injected on startup, after `/clear` and after compaction. Nothing to do after updating.
+
 ## 2026-11-16
 
 **Added**

@@ -14,7 +14,7 @@ Three scripts are registered in one file, `plugin/hooks/hooks.json`:
 
 | Hook | Event | Matcher |
 |---|---|---|
-| `persona.sh` | SessionStart | `startup\|resume\|clear\|compact` |
+| `persona.sh` | SessionStart | `startup\|clear\|compact` |
 | `session-start.sh` | SessionStart | `startup\|resume\|clear\|compact` |
 | `post-compact.sh` | SessionStart | `compact` |
 
