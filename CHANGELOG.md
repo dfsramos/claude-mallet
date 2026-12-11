@@ -14,6 +14,7 @@ What changed for people using the `mallet` plugin: behaviour, cost, defaults, an
 - `/mallet:plan-feature` and `/mallet:council` offer an ADR only for a decision that passes three tests: hard to reverse, surprising to a future reader of the code, and a real trade-off between genuine alternatives. Expect fewer ADR offers than before. `/mallet:adr` itself is unchanged. Nothing to do after updating.
 - `/mallet:create-pr`'s Risk and Mitigation section now opens with two lines: whether reverting the merge undoes the change (a migration or messages already sent do not), and what is affected if it misbehaves. The testing it lists is shown as before-and-after evidence where the session has it. Nothing to do after updating.
 - Clifford (`mallet:code-reviewer`) now drops any issue it cannot tie to a concrete case: the input or sequence of events that leads to the wrong result. Expect fewer speculative findings. It also judges scale against the load your repo is built for, and states the load it assumed. Nothing to do after updating.
+- The persona now tells Claude to build only what was asked and name what it skipped, to add one small test for new non-trivial logic, and to mark known-limit shortcuts in code as `shortcut: <the limit>, <when to upgrade>`. A reply that changed code now ends with a line or two on what wasn't checked and any risk. The persona grows by about 120 tokens, loaded in every session. Nothing to do after updating.
 
 ## 2026-11-16
 
