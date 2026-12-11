@@ -53,7 +53,7 @@ Tests a decision against four independent advisors before it is made. Each start
 
 | Agent | Persona | Lens | Model / Effort |
 |---|---|---|---|
-| `council-contrarian` | Cassandra | What would make the decision fail | fable, else opus / high |
+| `council-contrarian` | Cassandra | What would make the decision fail, found by a pre-mortem, with a step to prevent each risk | fable, else opus / high |
 | `council-first-principles` | Felix | Whether it addresses the right problem, framed the right way | fable, else opus / high |
 | `council-expansionist` | Esme | The upside and the options being missed, each with its cost | fable, else sonnet / high |
 | `council-executor` | Ezra | The first concrete steps and what blocks them | fable, else sonnet / high |
