@@ -45,7 +45,7 @@ Generated from the filesystem (excluding `.git`); `.mallet/features/*/tasks/` di
 │   │   ├── code-reviewer.md           scope-validator.md            # standalone reviewers of a change set
 │   │   ├── council-contrarian.md      council-executor.md
 │   │   └── council-expansionist.md    council-first-principles.md   # the council skill's advisors
-│   ├── evals/                         # `claude plugin eval` suite: one directory per case (prompt.md, graders/)
+│   ├── evals/                         # `claude plugin eval` suite: one directory per case (prompt.md or case.yaml with a scaffold script, graders/)
 │   ├── hooks/
 │   │   ├── hooks.json                 # Registers the three hooks below via ${CLAUDE_PLUGIN_ROOT}
 │   │   ├── persona.sh                 # SessionStart: injects PERSONA.md
