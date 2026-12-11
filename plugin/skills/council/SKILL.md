@@ -82,5 +82,5 @@ The decision stays the user's: present the verdict as a recommendation with its 
 ## 4. Record
 
 - **Called from `adr`:** use the council's findings in the ADR — rejected options and why under Alternatives Considered, the strongest objection and its answer under Consequences.
-- **An architectural decision without an ADR:** offer to record one with `adr`.
+- **A decision without an ADR:** offer to record one with `adr` when the decision is hard to reverse, would surprise a future reader of the code, and was a real trade-off between genuine alternatives. A council's decision is usually the first; check the other two.
 - **Otherwise:** the summary in the conversation is the record.

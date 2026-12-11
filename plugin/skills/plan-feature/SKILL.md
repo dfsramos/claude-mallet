@@ -57,7 +57,12 @@ The summary also says how the work will be reviewed: once at the end, or in phas
 
 When the design commits to something expensive to reverse — a data model, a framework or vendor, a public API, removing a capability — also offer to test it with `/mallet:council` before approval, and run it once the user agrees.
 
-Once the user approves a design that makes a significant architectural choice — a database, framework, communication pattern, or key library — offer to record it with `/mallet:adr` before decomposing, so the rationale outlives the plan.
+Once the user approves the design, offer to record a choice in it with `/mallet:adr` before decomposing, so the rationale outlives the plan, when the choice passes all three tests:
+- **Hard to reverse**: changing course later would cost real work (a database, a framework, a public API, a boundary between parts of the system)
+- **Surprising without context**: a future reader of the code would wonder why it was done this way
+- **A real trade-off**: there were genuine alternatives, and this one was picked for specific reasons
+
+A choice that fails any test needs no ADR: it is cheap to undo, obvious, or had no alternative.
 
 Do not proceed to decomposition until the user explicitly approves. Rationalizations to reject:
 - "The intake was thorough so we can proceed" — intake gathers facts; the design summary is the synthesis that can still be wrong

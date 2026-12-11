@@ -21,7 +21,7 @@ Three workflows anchor the plugin and return the most value per session:
 
 - **Feature planning (`/mallet:plan-feature`)** — intake, a design approval gate (with `/mallet:council` and `/mallet:adr` on offer for choices that are expensive to reverse), decomposition into tasks, and wave-based execution; plans are committed to the default branch so they stay visible from every branch and resume across sessions.
 - **Session wrap-up (`/mallet:reviewing-sessions`, or "wrap up")** — end-of-session retrospective covering what went well, what went wrong, token-efficiency patterns, applied improvements to skills and rules, and a memory entry for work that continues next session.
-- **Architecture decisions (`/mallet:adr`)** — captures significant architectural choices in Nygard format (`docs/adr/NNNN-title.md`) so the rationale survives beyond the session. Offered at `/mallet:plan-feature`'s design gate when the approved design makes a significant architectural choice.
+- **Architecture decisions (`/mallet:adr`)** — captures significant architectural choices in Nygard format (`docs/adr/NNNN-title.md`) so the rationale survives beyond the session. Offered at `/mallet:plan-feature`'s design gate for a choice that is hard to reverse, surprising to a future reader, and a real trade-off.
 
 ## Installation
 
