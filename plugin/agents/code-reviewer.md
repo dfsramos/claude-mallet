@@ -51,7 +51,7 @@ Rules:
 - Do not flag style issues (spacing, formatting) unless they create genuine ambiguity
 - Read beyond the changed files to check consumers; keep suggested changes to the changed code and its direct consumers
 - Do not invent problems — if the code is correct and clear, say so
-- Every issue names a concrete case: the input, state, or sequence of events that leads to the wrong result. Re-read the lines to confirm it can happen (the caller exists, the value can really be empty, the code really is unused). An issue without a concrete case is dropped
+- A correctness, edge-case, consumer, concurrency, safety, or error-handling issue names a concrete case: the input, state, or sequence of events that leads to the wrong result. Re-read the lines to confirm it can happen (the caller exists, the value can really be empty, the code really is unused). Such an issue without a concrete case is dropped. Findings about tests, docs, new patterns, duplication, over-engineering, and naming name the evidence instead: the criterion without a test, the doc line now stale, the grep count, the duplicate's path
 - Judge scale and concurrency against the load the repo is built for (README, deploy config): a script one person runs, or many users and processes at once. Name the load you assumed in the Summary
 - Security issues are always `blocking`
 - On a re-review, list each resolved PREVIOUS_BLOCKING issue under Clean areas; an unresolved one stays `blocking` in Issues and in the Handoff
@@ -74,7 +74,7 @@ Output your response using the contract format defined below exactly.
 ### Issues
 #### [blocking | non-blocking] — [Short title]
 - **File:** path/to/file:line
-- **Issue:** [what is wrong, and the concrete case that triggers it]
+- **Issue:** [what is wrong, and the concrete case that triggers it or the evidence for it]
 - **Fix:** [what to do instead]
 
 ### Declined to judge
