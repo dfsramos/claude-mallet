@@ -13,6 +13,7 @@ What changed for people using the `mallet` plugin: behaviour, cost, defaults, an
 - `/mallet:plan-feature` intake now checks the codebase and tools for facts (which framework, whether a table exists, how a similar feature is built) instead of asking you. It asks you only about intent, priorities and trade-offs, each question with a recommended answer. Nothing to do after updating.
 - `/mallet:plan-feature` and `/mallet:council` offer an ADR only for a decision that passes three tests: hard to reverse, surprising to a future reader of the code, and a real trade-off between genuine alternatives. Expect fewer ADR offers than before. `/mallet:adr` itself is unchanged. Nothing to do after updating.
 - `/mallet:create-pr`'s Risk and Mitigation section now opens with two lines: whether reverting the merge undoes the change (a migration or messages already sent do not), and what is affected if it misbehaves. The testing it lists is shown as before-and-after evidence where the session has it. Nothing to do after updating.
+- Clifford (`mallet:code-reviewer`) now drops any issue it cannot tie to a concrete case: the input or sequence of events that leads to the wrong result. Expect fewer speculative findings. It also judges scale against the load your repo is built for, and states the load it assumed. Nothing to do after updating.
 
 ## 2026-11-16
 

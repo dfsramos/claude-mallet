@@ -67,7 +67,7 @@ Sub-agents, namespaced `mallet:<name>` at runtime. Two review a change set on re
 
 | Agent | Persona | Role | Model / Effort |
 |---|---|---|---|
-| `code-reviewer` | Clifford | Senior review, including the project's written rules — blocking vs non-blocking | opus / high |
+| `code-reviewer` | Clifford | Senior review, including the project's written rules; every issue names a concrete triggering case — blocking vs non-blocking | opus / high |
 | `scope-validator` | Sylvie | Confirms acceptance criteria met, no scope creep | sonnet / high |
 
 The `council` skill convenes four advisors, each starting from the same written brief in its own context:
