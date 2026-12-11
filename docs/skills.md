@@ -147,7 +147,7 @@ The single home of Mallet's task format. Writes a task body a later session can 
 
 1. **Gather** — the outcome, the reason and its evidence, scope, entry points, related docs, and completion conditions; asks rather than guessing when the outcome or reason is unclear
 2. **Draft** — fills the skeleton under two rule sets. Filling rules: intent rather than implementation (no line numbers, no spelled-out edits, no prescribed commit or deploy sequence), Entry Points as pointers only, Target State conditions as outcomes someone else can verify, evidence and its verification date in Rationale, incident-prone ordering as a Target State condition. Writing rules: no em or en dashes or arrow characters, no hyphenated compound modifiers in prose, periods on every sentence and bullet, no capital after a colon in a bullet
-3. **Check** — re-reads the draft against both rule sets before showing it
+3. **Check** — re-reads the draft against both rule sets and against `ai-tells.md` (next to the skill: nine patterns of AI-sounding prose adapted from blader/humanizer, also used by `create-pr` and `adr`) before showing it
 4. **Confirm** — shows title and body and waits for confirmation; a text-only request (such as a handover prompt) ends here with the body in chat
 5. **Create** — tracker-agnostic, following `next-steps`: finds the tracker from the tool list, `gh`, or project config, asks when several apply, and returns the body in chat when none does. Jira via REST or MCP needs ADF `taskList`/`taskItem` nodes for the checkboxes, since markdown `- [ ]` is stored as escaped literal text; GitHub issues and Linear take the markdown as is
 

@@ -80,6 +80,7 @@ Before showing it, read the draft against the rules above and fix any of these:
 - a Target State item phrased as an activity, or one nobody else could verify
 - a Rationale claim with no stated evidence
 - any punctuation the writing rules exclude
+- any pattern listed in `${CLAUDE_SKILL_DIR}/ai-tells.md`
 
 ---
 

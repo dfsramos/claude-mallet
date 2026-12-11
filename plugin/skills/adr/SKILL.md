@@ -70,6 +70,8 @@ work created. Risks acknowledged. Be honest — especially about the downsides.>
 
 Valid `Status` values: `Accepted` | `Deprecated` | `Superseded by [NNNN](NNNN-title.md)`
 
+Before writing the file, check the prose against `${CLAUDE_PLUGIN_ROOT}/skills/write-task/ai-tells.md` and rewrite any sentence that matches.
+
 ---
 
 ## 4. Update the Index

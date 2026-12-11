@@ -59,6 +59,7 @@ Generated from the filesystem (excluding `.git`); `.mallet/features/*/tasks/` di
 │   │   ├── adr/                       council/              create-pr/            next-steps/
 │   │   ├── plan-feature/              receiving-code-review/ reviewing-sessions/  systematic-debugging/
 │   │   ├── write-task/                create-foreman-task/  foreman-attention/   handover-plan/
+│   │   │                              # write-task/ai-tells.md: AI-writing patterns checked by write-task, create-pr and adr
 │   │   └── setup/                     # manual-only (disable-model-invocation)
 │   └── statusline/
 │       └── statusline.sh              # Model, effort, branch, cost, context tokens, rate limits

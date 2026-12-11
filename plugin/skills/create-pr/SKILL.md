@@ -79,6 +79,7 @@ End the summary with the exact line:
 - If something cannot be inferred confidently, state that explicitly
 - Maintain customer trust and operational confidence as the framing principle
 - Do not add unnecessary preamble or explanation outside the markdown block
+- Before showing the summary, check it against `${CLAUDE_PLUGIN_ROOT}/skills/write-task/ai-tells.md` and rewrite any sentence that matches
 
 ---
 
