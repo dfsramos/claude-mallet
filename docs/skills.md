@@ -136,7 +136,7 @@ Hard rule: reviewer seniority does not override technical correctness. An incorr
 **Triggered by:** "create PR", "open a PR", "make a pull request"
 **Tools:** `allowed-tools` grants read-only git plus `gh pr view` (`git diff/log/status/rev-parse/symbolic-ref`, `gh pr view`) — a grant, not a restriction; the skill still pushes and creates the PR via ordinary `Bash`/`gh` calls after explicit confirmation
 
-Generates a structured, non-technical PR summary (What Changed / Why / Customer Impact / Risk & Mitigation), pushes the branch with explicit confirmation, and opens the PR via `gh pr create`. The default branch is detected dynamically via `git symbolic-ref refs/remotes/origin/HEAD` — works with any main-branch convention (`master`, `main`, `trunk`, etc.).
+Generates a structured, non-technical PR summary (What Changed / Why / Customer Impact / Risk & Mitigation, the last opening with whether the change can be undone by a revert and its blast radius, then before-and-after evidence), pushes the branch with explicit confirmation, and opens the PR via `gh pr create`. The default branch is detected dynamically via `git symbolic-ref refs/remotes/origin/HEAD` — works with any main-branch convention (`master`, `main`, `trunk`, etc.).
 
 ## Write Task
 

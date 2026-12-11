@@ -53,7 +53,11 @@ Describe how customers or internal teams might observe changes — including ind
 Highlight any potentially surprising runtime behavior.
 
 **✅ Risk and Mitigation**
-Confirm testing and validation performed. Mention:
+Open with two lines:
+- **Reversible:** yes or no. Yes when reverting the merge restores the previous behaviour; no when it leaves a lasting effect: a data migration, deleted or rewritten data, messages or notifications already sent, a removed public API, a change other systems have picked up
+- **Blast radius:** what is affected if the change misbehaves, in a few words (one admin screen, every checkout, consumers of the public API)
+
+Then confirm testing and validation performed, as before and after evidence where the session has it: the test that failed and now passes, or the output that changed. Mention:
 - Edge cases considered
 - Feature flags (if any)
 - Rollout dependencies
