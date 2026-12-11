@@ -41,6 +41,8 @@ Ask 3–5 broad questions:
 
 Follow up with targeted questions where the picture is still incomplete. Stop when you have enough to decompose.
 
+Facts are yours to find; decisions are the user's. Before asking, check whether the codebase, its docs, or the tools at hand answer the question (which framework, whether a table or endpoint exists, how a similar feature is built), and look it up instead. For a lookup that spans many files, dispatch an `Explore` subagent. Ask the user only for what nothing on hand can answer: intent, priorities, trade-offs, and facts outside the repository. With each question, give the answer you would recommend.
+
 ---
 
 ## 2a. Design Approval Gate
