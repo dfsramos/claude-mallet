@@ -103,14 +103,15 @@ Reports outstanding work as a numbered table the user can refer to by number. Re
 **Directory:** `plugin/skills/systematic-debugging/`
 **Triggered by:** Debugging errors or unexpected behaviour; also after a failed fix attempt
 
-Four-phase methodology enforcing root cause investigation before any fix.
+Five-step methodology enforcing a failing feedback loop and a confirmed root cause before any fix. Steps 1, 2 and 4 adapt Matt Pocock's `diagnosing-bugs` (MIT).
 
-1. **Root cause investigation** — reproduce consistently; read full error and trace; review recent changes; add diagnostic instrumentation; trace a deep failure backward to where the bad value originates; bisect the suite when a test fails only alongside others
-2. **Pattern analysis** — locate a working analogue (if one exists); otherwise reason from first principles across touched dependencies
-3. **Hypothesis and testing** — falsifiable hypothesis; one variable at a time; discard or refine on evidence
-4. **Implementation** — write a failing test first (when behaviour is testable); apply a single targeted fix at the origin; validate at the boundary the bad value crossed; confirm pass and no regressions
+1. **Feedback loop** — build one command, already run and shown, that fails on the user's exact symptom, gives the same verdict every run, and runs in seconds; ten ways to build one, from a failing test to `git bisect run` to a scripted human step; intermittent bugs get their failure rate raised rather than abandoned. With no loop, stop and ask for an environment, an artifact, or permission to instrument
+2. **Investigate and minimise** — read the full error and trace; confirm the loop shows the reported failure; review recent changes; trace a deep failure backward to where the bad value originates; bisect the suite when a test fails only alongside others; shrink the repro until every element is needed
+3. **Pattern analysis** — locate a working analogue (if one exists); otherwise reason from first principles across touched dependencies
+4. **Hypotheses and testing** — 3–5 ranked hypotheses, each with a prediction, shown to the user before testing; one variable at a time; debug logs tagged with one prefix; a measured baseline for performance regressions
+5. **Implementation** — failing test from the minimal repro first (when behaviour is testable, noting when no test level can reproduce it); a single targeted fix at the origin; re-run the original loop; validate at the boundary the bad value crossed; remove tagged logs and harnesses; name the confirmed cause in the commit message
 
-Hard rule: no fix is applied before root cause is confirmed. Three consecutive failed fixes in different locations signals an architectural problem — stop and map the system rather than continue guessing. Signs from the user that Claude is guessing ("Stop guessing", "Is that not happening?") send it back to step 1. When a complete investigation finds the failure environmental or external, the skill's exit is to record what was ruled out, add handling (retry, timeout, clear error), and add logging for next time.
+Hard rule: no fix is applied before root cause is confirmed. Secrets are redacted from everything shown. Three consecutive failed fixes in different locations signals an architectural problem — stop and map the system rather than continue guessing. Signs from the user that Claude is guessing ("Stop guessing", "Is that not happening?") send it back to step 1. When a complete investigation finds the failure environmental or external, the skill's exit is to record what was ruled out, add handling (retry, timeout, clear error), and add logging for next time.
 
 Includes a **condition-based waiting** pattern: replace arbitrary `sleep` delays in tests with polling for the actual condition (check every 10ms, timeout with a descriptive message). Eliminates flaky timing-dependent failures.
 
