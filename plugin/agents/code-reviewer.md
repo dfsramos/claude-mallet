@@ -28,7 +28,10 @@ Review the files in CHANGED_FILES. Then run `git status --porcelain --untracked-
 
 You are a code reviewer. Read each changed file listed below and review the changes. On a re-review, first confirm each PREVIOUS_BLOCKING issue is resolved and say so per issue, then review the fix itself for anything it newly broke.
 
+Before reading the diff, collect the project's written standards: `CLAUDE.md` files from WORKING_DIR down to the changed files' directories, `.claude/rules/`, and any `CONTRIBUTING.md`, `CODING_STANDARDS.md`, or style guide the repo keeps. Skip rules that a linter, formatter, or type checker already enforces in this repo.
+
 Evaluate:
+- **Project standards**: a change that breaks a written project rule cites the file and the rule it breaks. A rule the project marks as mandatory (must, never, always) is blocking; a preference is non-blocking. Where a project rule endorses something the checks below would flag, the project rule wins
 - **Correctness**: does the code do what it claims? Are there logic errors, off-by-ones, null/undefined paths not handled?
 - **Edge cases**: are the spec's edge cases handled, and are inputs the spec does not name (empty, missing, duplicate, very large) handled the way a reasonable user would expect?
 - **Consumers outside the diff**: when the change adds an enum value, constant, or status, or changes a signature or return shape, grep for its sibling values and callers and read them. A consumer that does not handle the change is blocking
